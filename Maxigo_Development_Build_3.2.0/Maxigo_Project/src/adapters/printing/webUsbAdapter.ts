@@ -70,7 +70,7 @@ export class WebUsbPrinterAdapter implements PrinterAdapter {
   async submit(job: RawPrintJob): Promise<PrintJobResult> {
     if(!this.device || !this.endpoint) throw new Error('Connect a USB printer first.')
     this.state='submitting'; this.lastJobId=job.id
-    const bytes=typeof job.payload==='string'?new TextEncoder().encode(job.payload):job.payload
+    const bytes=typeof job.payload==='string'?new TextEncoder().encode(job.payload):new Uint8Array(job.payload)
     const result=await this.device.transferOut(this.endpoint.endpointNumber,bytes)
     if(result.status!=='ok'){this.state='failed';return {jobId:job.id,state:'failed',message:`USB transfer status: ${result.status}. ${result.bytesWritten} bytes written; check printer before retry to avoid duplicates.`}}
     this.state='completed';return {jobId:job.id,state:'completed',message:`USB transfer accepted (${result.bytesWritten} bytes). Printer completion is not confirmed.`}
