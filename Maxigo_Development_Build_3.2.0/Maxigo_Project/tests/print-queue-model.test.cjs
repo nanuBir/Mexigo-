@@ -1,5 +1,5 @@
 const assert=require('node:assert/strict')
-const ts=require('/opt/nvm/versions/node/v22.16.0/lib/node_modules/typescript')
+const ts = require('typescript')
 const fs=require('node:fs')
 const src=fs.readFileSync('src/modules/printers/printQueueModel.ts','utf8')
 const js=ts.transpileModule(src,{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2020}}).outputText
