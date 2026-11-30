@@ -1,0 +1,33 @@
+# Changelog
+## 2026-11-25 — Project control marker added
+- Added `MAXIGO_AI.md` as the mandatory AI/developer entrypoint.
+- Added project map, live status, task routing and safe-update workflow.
+- Added clear project maturity warning: current starter is documentation/scaffold, not a complete app.
+- Included official supplied brand assets in the starter repository.
+
+## 2026-11-25 — Local templates milestone
+- Added template schema with dimensions in mm, categories, official/user source, version and element records.
+- Added IndexedDB v1 local store.
+- Added two starter layouts (jewellery and barcode) as catalog seeds.
+- Added create/save blank format form with dimension validation.
+- Added category filtering, duplicate/copy and delete for user templates.
+- Added library screen cards and persisted local records.
+- Official starter templates are read-only and copied before customization.
+- Template editing canvas remains unimplemented.
+
+## 2026-11-25 — Phase 2 local template foundation
+- Connected workspace template count to IndexedDB-backed template store.
+- Added save support for label gap and orientation metadata.
+- Connected new label format creation to local template persistence.
+- Browser verification remains pending; no physical print capability is implied.
+
+## 2026-11-25 — Label Studio canvas milestone
+- Added a designer route from Create.
+- Canvas uses physical mm dimensions with an adjustable zoom scale.
+- Add text, barcode placeholder and QR placeholder objects.
+- Drag objects on canvas and edit X/Y/width/height in mm.
+- Edit text/value, font size, bold; duplicate and delete objects.
+- Switch saved templates; official starter layouts are copied before editing.
+- Local save through IndexedDB; grid and zoom controls.
+- Barcode and QR are visual placeholders, not encoded/scannable output yet.
+- Printing, exact physical screen calibration, snapping, multi-select, layers, undo/redo and import/export are not implemented.

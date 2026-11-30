@@ -1,0 +1,103 @@
+# Changelog
+## 2026-11-25 — Project control marker added
+- Added `MAXIGO_AI.md` as the mandatory AI/developer entrypoint.
+- Added project map, live status, task routing and safe-update workflow.
+- Added clear project maturity warning: current starter is documentation/scaffold, not a complete app.
+- Included official supplied brand assets in the starter repository.
+
+## 2026-11-25 — Local templates milestone
+- Added template schema with dimensions in mm, categories, official/user source, version and element records.
+- Added IndexedDB v1 local store.
+- Added two starter layouts (jewellery and barcode) as catalog seeds.
+- Added create/save blank format form with dimension validation.
+- Added category filtering, duplicate/copy and delete for user templates.
+- Added library screen cards and persisted local records.
+- Official starter templates are read-only and copied before customization.
+- Template editing canvas remains unimplemented.
+
+## 2026-11-25 — Phase 2 local template foundation
+- Connected workspace template count to IndexedDB-backed template store.
+- Added save support for label gap and orientation metadata.
+- Connected new label format creation to local template persistence.
+- Browser verification remains pending; no physical print capability is implied.
+
+## 2026-11-25 — Label Studio canvas milestone
+- Added a designer route from Create.
+- Canvas uses physical mm dimensions with an adjustable zoom scale.
+- Add text, barcode placeholder and QR placeholder objects.
+- Drag objects on canvas and edit X/Y/width/height in mm.
+- Edit text/value, font size, bold; duplicate and delete objects.
+- Switch saved templates; official starter layouts are copied before editing.
+- Local save through IndexedDB; grid and zoom controls.
+- Barcode and QR are visual placeholders, not encoded/scannable output yet.
+- Printing, exact physical screen calibration, snapping, multi-select, layers, undo/redo and import/export are not implemented.
+
+## 2026-11-25 — Label Studio editing reliability (0.4)
+- Added bounded (60 snapshots) undo/redo history for designer changes.
+- Added Ctrl/Cmd+Z, Ctrl/Cmd+Y, Ctrl/Cmd+Shift+Z shortcuts.
+- Added Ctrl/Cmd+D duplicate and Delete/Backspace remove shortcuts (when not typing in a field).
+- Added optional 5 mm drag snapping and keyboard shortcut help in the inspector.
+- Added toolbar disabled states for undo/redo.
+- Build verification still pending due dependency installation timeout.
+
+
+## 0.5.0 — 2026-11-25
+- Added CODE128 barcode rendering preview (JsBarcode).
+- Added QR code rendering preview (qrcode).
+- Added text alignment and font-family properties.
+- Extended template text element model with optional alignment/font fields.
+- Added barcode/QR dependencies.
+- Validation: full install/build and physical scan/print tests not run.
+
+
+## 0.6.0 — PNG Export + Designer Reliability
+- Added label PNG export from the canvas using physical-mm dimensions at 12 px/mm.
+- Exports text, CODE128 barcode and QR elements to a raster image.
+- Fixed missing `selectedElement` lookup in the Designer inspector, which prevented the component from compiling/rendering.
+- PNG export is a preview asset, not a calibrated printer output.
+- Runtime/build validation remains pending due dependency-install access.
+
+## 0.7.0 — Object workflow
+- Added Shift+click multi-selection in Label Studio.
+- Added group dragging with label-boundary protection and optional grid snapping.
+- Added multi-object copy/paste and delete, plus keyboard shortcuts.
+- Added horizontal and vertical alignment commands for selected objects.
+- Preserved the 0.6 PNG export, CODE128 barcode and QR rendering workflows.
+
+## 0.8.0 — Object control milestone
+- Added per-object rotation in 15-degree increments and exact degree entry.
+- Added lock/unlock to protect an object from accidental movement and rotation.
+- Added equal horizontal and vertical distribution for three or more selected objects.
+- Kept rotation in PNG preview export as well as the on-canvas preview.
+- Preserved multi-select, group movement, alignment, copy/paste, undo/redo, barcode/QR rendering and local template saving.
+- Browser and TypeScript build verification pending in this environment; no printer compatibility is implied.
+
+
+## 0.9.0 — Layers Panel & Stacking Order — 2026-11-25
+- Added a live Layers panel listing every text, barcode and QR object, with the topmost layer shown first.
+- Selecting a layer selects its object on the canvas and opens its existing properties.
+- Added one-step layer up/down controls and Bring to Front / Send to Back actions.
+- Layer reordering updates the saved template element order, so canvas stacking and PNG export follow the same order.
+- Reordering is undoable/redoable and preserves each object's geometry, content, rotation and lock state.
+- Existing 0.8 rotation, lock, distribution, multi-select, alignment, barcode/QR and PNG preview features retained.
+- TypeScript/Vite build and browser/touch verification status recorded in docs/STATUS.md.
+
+
+## 1.0.0 — Object Management — 2026-11-26
+- Added optional per-object names for text, barcode and QR layers; unnamed legacy objects keep their automatic labels.
+- Added layer visibility toggles in the layer list and inspector.
+- Hidden layers are omitted from the canvas and PNG export while remaining available in the layer list for selection and restoration.
+- Rename and visibility changes use the existing undo/redo snapshot history and are persisted with the template.
+- Added clearer hidden-layer styling and larger touch targets on narrow screens.
+- Existing 0.9 layer stacking and all earlier designer workflows retained.
+- Validation status: see docs/STATUS.md; physical printer calibration and compatibility are not claimed.
+
+
+## 1.1.0 — Object Styling — 2026-11-26
+- Added per-object fill/background color for text, barcode and QR elements.
+- Added border color and border width in millimetres.
+- Added text color for text objects and foreground color for barcode/QR modules.
+- Canvas preview and PNG export both render fill, border and foreground styling.
+- Styling is stored on each element and participates in existing undo/redo and local template persistence.
+- Legacy elements retain safe defaults; no migration is required.
+- Build and browser verification status recorded in docs/STATUS.md.

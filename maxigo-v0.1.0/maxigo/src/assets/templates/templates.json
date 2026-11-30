@@ -1,0 +1,554 @@
+[
+ {
+  "id": "jewel-fold-92x15",
+  "name": "Fold tag 92 x 15",
+  "category": "Jewellery",
+  "version": 1,
+  "roll": {
+   "width_mm": 92,
+   "height_mm": 15,
+   "gap_mm": 3,
+   "labels_per_row": 1,
+   "dpi": 203,
+   "fold_x_mm": 46,
+   "safe_margin_mm": 1.5
+  },
+  "fields": [
+   {
+    "key": "shop",
+    "label": "Shop name",
+    "sample": "Shop"
+   },
+   {
+    "key": "product_name",
+    "label": "Item",
+    "sample": "Gold Ring"
+   },
+   {
+    "key": "weight",
+    "label": "Weight (g)",
+    "sample": "10.250"
+   },
+   {
+    "key": "purity",
+    "label": "Purity",
+    "sample": "22K"
+   },
+   {
+    "key": "price",
+    "label": "Price (Rs)",
+    "sample": "85000"
+   },
+   {
+    "key": "code",
+    "label": "Item code",
+    "sample": "MX100245"
+   }
+  ],
+  "elements": [
+   {
+    "type": "text",
+    "text": "{{shop}}",
+    "x": 2,
+    "y": 1,
+    "w": 42,
+    "h": 3,
+    "size": 2.6,
+    "weight": 600,
+    "align": "left"
+   },
+   {
+    "type": "text",
+    "text": "{{product_name}}",
+    "x": 2,
+    "y": 4.6,
+    "w": 42,
+    "h": 4.6,
+    "size": 4.4,
+    "weight": 700,
+    "align": "left"
+   },
+   {
+    "type": "text",
+    "text": "Wt {{weight}} g   {{purity}}",
+    "x": 2,
+    "y": 10.2,
+    "w": 42,
+    "h": 3.6,
+    "size": 3.2,
+    "weight": 500,
+    "align": "left"
+   },
+   {
+    "type": "barcode",
+    "field": "code",
+    "x": 50,
+    "y": 1.4,
+    "w": 39,
+    "h": 7
+   },
+   {
+    "type": "text",
+    "text": "{{code}}",
+    "x": 50,
+    "y": 8.8,
+    "w": 39,
+    "h": 2.2,
+    "size": 2.2,
+    "weight": 500,
+    "align": "center"
+   },
+   {
+    "type": "text",
+    "text": "Rs {{price}}",
+    "x": 50,
+    "y": 11.4,
+    "w": 39,
+    "h": 3,
+    "size": 3,
+    "weight": 700,
+    "align": "right"
+   }
+  ]
+ },
+ {
+  "id": "jewel-fold-100x15",
+  "name": "Fold tag 100 x 15",
+  "category": "Jewellery",
+  "version": 1,
+  "roll": {
+   "width_mm": 100,
+   "height_mm": 15,
+   "gap_mm": 3,
+   "labels_per_row": 1,
+   "dpi": 203,
+   "fold_x_mm": 50,
+   "safe_margin_mm": 1.5
+  },
+  "fields": [
+   {
+    "key": "shop",
+    "label": "Shop name",
+    "sample": "Shop"
+   },
+   {
+    "key": "product_name",
+    "label": "Item",
+    "sample": "Gold Ring"
+   },
+   {
+    "key": "weight",
+    "label": "Weight (g)",
+    "sample": "10.250"
+   },
+   {
+    "key": "purity",
+    "label": "Purity",
+    "sample": "22K"
+   },
+   {
+    "key": "price",
+    "label": "Price (Rs)",
+    "sample": "85000"
+   },
+   {
+    "key": "code",
+    "label": "Item code",
+    "sample": "MX100245"
+   }
+  ],
+  "elements": [
+   {
+    "type": "text",
+    "text": "{{shop}}",
+    "x": 2,
+    "y": 1,
+    "w": 46,
+    "h": 3,
+    "size": 2.6,
+    "weight": 600,
+    "align": "left"
+   },
+   {
+    "type": "text",
+    "text": "{{product_name}}",
+    "x": 2,
+    "y": 4.6,
+    "w": 46,
+    "h": 4.6,
+    "size": 4.4,
+    "weight": 700,
+    "align": "left"
+   },
+   {
+    "type": "text",
+    "text": "Wt {{weight}} g   {{purity}}",
+    "x": 2,
+    "y": 10.2,
+    "w": 46,
+    "h": 3.6,
+    "size": 3.2,
+    "weight": 500,
+    "align": "left"
+   },
+   {
+    "type": "barcode",
+    "field": "code",
+    "x": 54,
+    "y": 1.4,
+    "w": 43,
+    "h": 7
+   },
+   {
+    "type": "text",
+    "text": "{{code}}",
+    "x": 54,
+    "y": 8.8,
+    "w": 43,
+    "h": 2.2,
+    "size": 2.2,
+    "weight": 500,
+    "align": "center"
+   },
+   {
+    "type": "text",
+    "text": "Rs {{price}}",
+    "x": 54,
+    "y": 11.4,
+    "w": 43,
+    "h": 3,
+    "size": 3,
+    "weight": 700,
+    "align": "right"
+   }
+  ]
+ },
+ {
+  "id": "jewel-50x25",
+  "name": "Small tag 50 x 25",
+  "category": "Jewellery",
+  "version": 1,
+  "roll": {
+   "width_mm": 50,
+   "height_mm": 25,
+   "gap_mm": 3,
+   "labels_per_row": 1,
+   "dpi": 203,
+   "safe_margin_mm": 1.5
+  },
+  "fields": [
+   {
+    "key": "shop",
+    "label": "Shop name",
+    "sample": "Shop"
+   },
+   {
+    "key": "product_name",
+    "label": "Item",
+    "sample": "Gold Ring"
+   },
+   {
+    "key": "weight",
+    "label": "Weight (g)",
+    "sample": "10.250"
+   },
+   {
+    "key": "purity",
+    "label": "Purity",
+    "sample": "22K"
+   },
+   {
+    "key": "price",
+    "label": "Price (Rs)",
+    "sample": "85000"
+   },
+   {
+    "key": "code",
+    "label": "Item code",
+    "sample": "MX100245"
+   }
+  ],
+  "elements": [
+   {
+    "type": "text",
+    "text": "{{shop}}",
+    "x": 2,
+    "y": 1.5,
+    "w": 46,
+    "h": 3,
+    "size": 3,
+    "weight": 600,
+    "align": "left"
+   },
+   {
+    "type": "text",
+    "text": "{{product_name}}",
+    "x": 2,
+    "y": 5.2,
+    "w": 46,
+    "h": 5.4,
+    "size": 5,
+    "weight": 700,
+    "align": "left"
+   },
+   {
+    "type": "text",
+    "text": "Wt {{weight}} g  {{purity}}",
+    "x": 2,
+    "y": 11.4,
+    "w": 24,
+    "h": 3.8,
+    "size": 3.4,
+    "weight": 500,
+    "align": "left"
+   },
+   {
+    "type": "text",
+    "text": "Rs {{price}}",
+    "x": 26,
+    "y": 11.4,
+    "w": 22,
+    "h": 3.8,
+    "size": 3.4,
+    "weight": 700,
+    "align": "right"
+   },
+   {
+    "type": "barcode",
+    "field": "code",
+    "x": 2,
+    "y": 15.6,
+    "w": 46,
+    "h": 6
+   },
+   {
+    "type": "text",
+    "text": "{{code}}",
+    "x": 2,
+    "y": 21.7,
+    "w": 46,
+    "h": 2.4,
+    "size": 2.2,
+    "weight": 500,
+    "align": "center"
+   }
+  ]
+ },
+ {
+  "id": "jewel-qr-50x50",
+  "name": "QR tag 50 x 50",
+  "category": "Jewellery",
+  "version": 1,
+  "roll": {
+   "width_mm": 50,
+   "height_mm": 50,
+   "gap_mm": 3,
+   "labels_per_row": 1,
+   "dpi": 203,
+   "safe_margin_mm": 2
+  },
+  "fields": [
+   {
+    "key": "shop",
+    "label": "Shop name",
+    "sample": "Shop"
+   },
+   {
+    "key": "product_name",
+    "label": "Item",
+    "sample": "Gold Ring"
+   },
+   {
+    "key": "weight",
+    "label": "Weight (g)",
+    "sample": "10.250"
+   },
+   {
+    "key": "purity",
+    "label": "Purity",
+    "sample": "22K"
+   },
+   {
+    "key": "price",
+    "label": "Price (Rs)",
+    "sample": "85000"
+   },
+   {
+    "key": "code",
+    "label": "Item code",
+    "sample": "MX100245"
+   }
+  ],
+  "elements": [
+   {
+    "type": "text",
+    "text": "{{shop}}",
+    "x": 3,
+    "y": 2,
+    "w": 44,
+    "h": 3.6,
+    "size": 3.6,
+    "weight": 600,
+    "align": "left"
+   },
+   {
+    "type": "text",
+    "text": "{{product_name}}",
+    "x": 3,
+    "y": 7,
+    "w": 44,
+    "h": 7,
+    "size": 6,
+    "weight": 700,
+    "align": "left"
+   },
+   {
+    "type": "text",
+    "text": "Wt {{weight}} g  {{purity}}",
+    "x": 3,
+    "y": 15.2,
+    "w": 44,
+    "h": 4.6,
+    "size": 4.4,
+    "weight": 500,
+    "align": "left"
+   },
+   {
+    "type": "qr",
+    "field": "code",
+    "x": 3,
+    "y": 22,
+    "w": 24,
+    "h": 24
+   },
+   {
+    "type": "text",
+    "text": "Rs {{price}}",
+    "x": 28,
+    "y": 24,
+    "w": 19,
+    "h": 8,
+    "size": 6.5,
+    "weight": 700,
+    "align": "right"
+   },
+   {
+    "type": "text",
+    "text": "{{code}}",
+    "x": 28,
+    "y": 38,
+    "w": 19,
+    "h": 3,
+    "size": 3,
+    "weight": 500,
+    "align": "right"
+   }
+  ]
+ },
+ {
+  "id": "garment-50x25",
+  "name": "Garment tag 50 x 25",
+  "category": "Garment",
+  "version": 1,
+  "roll": {
+   "width_mm": 50,
+   "height_mm": 25,
+   "gap_mm": 3,
+   "labels_per_row": 1,
+   "dpi": 203,
+   "safe_margin_mm": 1.5
+  },
+  "fields": [
+   {
+    "key": "brand",
+    "label": "Brand",
+    "sample": "Urban Thread"
+   },
+   {
+    "key": "style",
+    "label": "Style",
+    "sample": "Linen Shirt"
+   },
+   {
+    "key": "size",
+    "label": "Size",
+    "sample": "M"
+   },
+   {
+    "key": "mrp",
+    "label": "MRP (Rs)",
+    "sample": "1499"
+   },
+   {
+    "key": "code",
+    "label": "Item code",
+    "sample": "GR204518"
+   }
+  ],
+  "elements": [
+   {
+    "type": "text",
+    "text": "{{brand}}",
+    "x": 2,
+    "y": 1.5,
+    "w": 46,
+    "h": 3,
+    "size": 3,
+    "weight": 600,
+    "align": "left"
+   },
+   {
+    "type": "text",
+    "text": "{{style}}",
+    "x": 2,
+    "y": 5,
+    "w": 46,
+    "h": 4.6,
+    "size": 4.2,
+    "weight": 700,
+    "align": "left"
+   },
+   {
+    "type": "text",
+    "text": "Size {{size}}",
+    "x": 2,
+    "y": 10.4,
+    "w": 20,
+    "h": 3.8,
+    "size": 3.4,
+    "weight": 500,
+    "align": "left"
+   },
+   {
+    "type": "text",
+    "text": "MRP Rs {{mrp}}",
+    "x": 24,
+    "y": 10.4,
+    "w": 24,
+    "h": 3.8,
+    "size": 3.4,
+    "weight": 700,
+    "align": "right"
+   },
+   {
+    "type": "barcode",
+    "field": "code",
+    "x": 2,
+    "y": 15.4,
+    "w": 46,
+    "h": 6
+   },
+   {
+    "type": "text",
+    "text": "{{code}}",
+    "x": 2,
+    "y": 21.7,
+    "w": 46,
+    "h": 2.4,
+    "size": 2.2,
+    "weight": 500,
+    "align": "center"
+   }
+  ]
+ }
+]

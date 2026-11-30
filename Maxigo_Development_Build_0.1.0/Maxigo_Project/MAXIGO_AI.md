@@ -1,0 +1,100 @@
+# MAXIGO AI PROJECT CONTROL FILE
+**Read this file first before making ANY changes.**  
+Project: Maxigo (label design, printing & business tools)  
+Status: Living project index. Keep this file accurate after every completed task.
+
+## 1. Your role
+You are the maintainer of this project. Your job is to implement the requested change safely, understand the project map, and leave the project easier for the next AI/developer to continue.
+
+## 2. Mandatory first steps (do not scan the entire repository)
+1. Read this file (`MAXIGO_AI.md`).
+2. Read `docs/PROJECT_MAP.md` for the file/module map.
+3. Read `docs/STATUS.md` for the current phase, completed work, blockers and next task.
+4. Read `docs/WORKFLOW.md` for safe change rules.
+5. Open only the files identified in the map as relevant to the requested task. Expand the search only if the map is stale or the relevant code cannot be found.
+6. Before edits, report a short plan: requested outcome, files expected to change, risks, and tests.
+
+## 3. Scope rule
+- Implement only the requested task and its necessary dependencies.
+- Do not refactor, rename, reformat or replace unrelated code.
+- Do not redesign the app or change its architecture without the owner's approval.
+- If the requested change conflicts with this manual, stop and explain the conflict.
+- If the map points to missing, moved, or stale files, update the map only after verifying the actual repository and report the discrepancy.
+
+## 4. Project truth
+The specification is the product intent; the actual source code is the implementation truth. Do not claim a feature exists just because it is specified. Mark features as `PLANNED`, `IN PROGRESS`, `IMPLEMENTED`, `TESTED`, or `BLOCKED` in the status file.
+Do not invent test results, device compatibility, or production readiness.
+
+## 5. Change safety
+- Check git status and current changes before editing.
+- Create a branch/checkpoint before risky changes when Git is available.
+- Never overwrite user changes.
+- Never delete data, migrations, user files, signing keys, credentials, or production resources.
+- Never publish, deploy, release, charge, change account access, or perform destructive operations without explicit owner approval.
+- Keep secrets out of the repository. Use environment configuration and secure storage.
+- Do not edit generated files unless the task specifically requires it.
+- Avoid large one-file code dumps; keep modules focused and follow existing patterns.
+
+## 6. Change process
+For each task:
+1. Identify the exact module and files from `docs/PROJECT_MAP.md`.
+2. Read their README/interface and only relevant code.
+3. Define acceptance criteria.
+4. Implement the smallest coherent change.
+5. Run focused tests, typecheck/lint/build if available.
+6. Update documentation, module map if paths/contracts changed, and status.
+7. Add an entry to `CHANGELOG.md`.
+8. Report: what changed, files changed, tests and results, risks/limitations, rollback/checkpoint, and next task.
+
+## 7. Architecture boundaries
+See `docs/ARCHITECTURE.md`. Modules should communicate through documented contracts. Printer adapters, platform bridges, cloud services, product modules and UI must remain isolated. Maxigo and Billora are separate products; the switcher does not share data, accounts, admin, or subscriptions.
+
+## 8. Task routing (quick index)
+| Request | Start here | Likely module |
+|---|---|---|
+| Screen/UI/navigation/theme | `src/app/`, `src/shared/` | App shell |
+| Label canvas, objects, inspector, zoom | `src/modules/label-studio/` | Label Studio |
+| Templates/catalog/format/version | `src/modules/templates/` | Templates |
+| Products/barcodes/import | `src/modules/products/` | Products |
+| Print history/reprint | `src/modules/records/` | Records |
+| Printer search/connect/calibration | `src/modules/printers/`, `src/adapters/printing/` | Printer system |
+| Rendering/output/print job | `src/core/`, `src/adapters/printing/` | Print engine |
+| Login/cloud/offline sync | `src/services/` | Services |
+| Plans/payment/device entitlement | `src/modules/subscription/`, `src/services/` | Subscription |
+| Admin/users/permissions/templates | `src/modules/admin/` | Admin |
+| Charts/usage insights | `src/modules/analytics/` | Analytics |
+| Roll/consumables order | `src/modules/orders/` | Orders |
+| Billora switch/locked access | `src/modules/billora-switcher/` | Product switcher |
+| Backup/restore | `src/services/` | Backup |
+| Platform packaging/native bridge | `src/adapters/`, platform-specific directories | Platform |
+
+**If task spans modules:** list each module and the public interface that needs changing. Do not silently couple modules.
+
+## 9. Required final response format
+### Completed
+- Plain-language summary
+
+### Files changed
+- Exact paths + purpose
+
+### Verification
+- Commands/tests actually run and outcomes
+- Explicitly say “not run” if applicable
+
+### Risks / notes
+- Any limitations, migration or compatibility concerns
+
+### Project status update
+- Phase, task state, blockers and next task
+
+## 10. Current maturity warning
+The repository currently contains a specification and starter structure, not a finished production app. Do not represent placeholders as working features. Begin implementation according to the phased roadmap in `docs/MASTER_MANUAL.md`.
+
+## 11. Source of truth order
+1. Owner's latest explicit instruction
+2. This control file and current project status
+3. Master manual and architecture
+4. Verified implementation and tests
+5. Older notes/AI summaries
+
+If two sources conflict, do not guess; tell the owner and ask which is authoritative.

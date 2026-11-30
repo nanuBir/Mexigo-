@@ -1,0 +1,20 @@
+const assert = require('node:assert/strict')
+const fs = require('node:fs')
+const ts = require('typescript')
+const source = fs.readFileSync('src/modules/records/recordModel.ts', 'utf8')
+const js = ts.transpileModule(source, { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2020 } }).outputText
+const exportsObject = {}
+new Function('exports', 'require', js)(exportsObject, require)
+const { createPrintRecord, validatePrintRecord } = exportsObject
+const manual = createPrintRecord({ productId: null, productName: 'Manual', sku: '', barcode: '', templateName: '', printerName: '', quantity: 2, notes: '' })
+assert.equal(manual.source, 'manual')
+assert.equal(manual.quantity, 2)
+const designer = createPrintRecord({ productId: null, productName: 'Gold Tag', sku: '', barcode: '', templateName: 'Gold Tag', printerName: 'System Print Dialog', quantity: 4, notes: 'Dialog invoked, not print-confirmed', source: 'designer-print-dialog', labelWidthMm: 90, labelHeightMm: 12 })
+assert.equal(designer.source, 'designer-print-dialog')
+assert.equal(designer.labelWidthMm, 90)
+assert.equal(designer.labelHeightMm, 12)
+assert.equal(validatePrintRecord({ ...designer, quantity: 0 }), 'Quantity must be a whole number of at least 1.')
+assert.equal(validatePrintRecord({ ...designer, labelWidthMm: 0 }), 'Label width must be greater than zero.')
+assert.equal(validatePrintRecord({ ...designer, labelHeightMm: -2 }), 'Label height must be greater than zero.')
+assert.equal(validatePrintRecord(designer), null)
+console.log('Print record model: 7 assertions passed')

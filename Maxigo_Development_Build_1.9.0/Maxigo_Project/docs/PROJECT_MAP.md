@@ -1,0 +1,82 @@
+# MAXIGO PROJECT MAP
+This is the quick locator. Use it to jump to the relevant area; do not search every file by default.
+
+## Root
+- `MAXIGO_AI.md` — AI entrypoint, task routing, safe-change rules. **Read first.**
+- `README.md` — short project overview and setup entry.
+- `CHANGELOG.md` — human-readable change history.
+- `docs/MASTER_MANUAL.md` — product requirements/specification.
+- `docs/ARCHITECTURE.md` — boundaries and contracts.
+- `docs/PROJECT_MAP.md` — this file; module/file locator.
+- `docs/STATUS.md` — live progress and next task.
+- `docs/WORKFLOW.md` — task lifecycle and safe development.
+- `assets/` — brand assets. Treat supplied logos as approved source assets; don't alter without approval.
+
+## Source map (starter layout)
+| Area | Directory | Responsibility | Status |
+|---|---|---|---|
+| App shell | `src/app/` | responsive shell, navigation, theme, placeholder screens | IN PROGRESS |
+| Label Studio | `src/modules/label-studio/` | canvas/editor/easy & advanced modes | IN PROGRESS |
+| Templates | `src/modules/templates/` | template catalog, versions, mappings | PLANNED |
+| Product data | `src/modules/products/` | item records, barcode, imports | PLANNED |
+| Print records | `src/modules/records/` | history, reprint | PLANNED |
+| Printers | `src/modules/printers/` | discovery UX, profiles, calibration | PLANNED |
+| Subscription | `src/modules/subscription/` | plans and entitlements UI | PLANNED |
+| Admin | `src/modules/admin/` | owner/admin tools and roles | PLANNED |
+| Analytics | `src/modules/analytics/` | usage/business insights | PLANNED |
+| Orders | `src/modules/orders/` | consumable and custom roll workflow | PLANNED |
+| Billora switcher | `src/modules/billora-switcher/` | separate product entry/access | PLANNED |
+| Core | `src/core/` | domain models, contracts, errors, config | PLANNED |
+| Print adapters | `src/adapters/printing/` | printer protocols and platform output | PLANNED |
+| Services | `src/services/` | storage, auth, sync, backup, entitlements | PLANNED |
+| Shared | `src/shared/` | design system, reusable UI, utilities | PLANNED |
+| Tests | `tests/` | automated and manual test evidence | PLANNED |
+
+## How to update this map
+Only update after verifying real files. Add file-level links for implemented modules (entry file, public API, tests, data model). Keep the table compact and accurate. Mark moved/deleted paths with a date and migration note rather than silently removing important history.
+## Template subsystem\n- `src/modules/templates/templateModel.ts`: versioned template shape and starter catalog.\n- `src/modules/templates/templateStore.ts`: IndexedDB persistence.\n- `src/modules/templates/TemplateForm.tsx`: validated create form.\n
+- `src/modules/label-studio/Designer.tsx`: MVP designer canvas, toolbar, object inspector and local save.
+
+## Label Studio current implementation
+- `src/modules/label-studio/Designer.tsx`: canvas, object editing, local save, undo/redo, shortcuts and optional 5 mm snapping. Barcode/QR are still mock visuals.
+
+
+### Label Studio additions (0.6)
+- `src/modules/label-studio/Designer.tsx`: `exportPNG()` renders label elements onto a browser canvas and downloads a PNG. Uses 12 px/mm output scale. The same module derives `selectedElement` for inspector UI.
+
+
+## Label Studio current implementation (Build 1.2.0)
+- `src/modules/label-studio/Designer.tsx`: Label Studio canvas, object inspector, typography controls, PNG preview export, object/layer editing and local save.
+- `src/modules/templates/templateModel.ts`: optional typography and appearance fields on `LabelElement`; no IndexedDB schema migration required for these optional fields.
+
+### Label Studio (Build 1.3.0)
+- `src/modules/label-studio/Designer.tsx`: quick typography preset selector for product title, price, gold weight, purity and metadata.
+
+
+### Printer Calibration (Build 1.6.0)
+- `src/modules/printers/PrinterCalibration.tsx`: local calibration profiles and printable calibration sheet, embedded in Printer Setup.
+- Profile storage is localStorage (`maxigo-printer-calibration-v1`); no adapter or printer connection is implied.
+
+
+### Template Library (Build 1.7.0)
+- `src/modules/templates/templateModel.ts`: protected starter definitions (19 layouts) and label element schema.
+- `src/modules/templates/templateStore.ts`: IndexedDB local templates, protected starter retrieval, copy-on-customize and user deletion.
+- `src/modules/templates/TemplateForm.tsx`: create blank custom formats.
+- `src/app/App.tsx` (`TemplatesPage`): category filter, search, cards, copy/delete workflow.
+- `src/shared/styles/global.css`: template library search styles.
+
+
+### Products (Build 1.8.0)
+- `src/modules/products/productModel.ts`: product record types, creation and validation.
+- `src/modules/products/productStore.ts`: isolated IndexedDB database/store and import persistence.
+- `src/modules/products/ProductsPage.tsx`: local product catalog, form CRUD, search/category filters, JSON backup/import and CSV export.
+- `src/app/App.tsx`: Products route/navigation and Create-page shortcut.
+- `src/shared/styles/global.css`: responsive catalog and form styles.
+
+
+### Print records (Build 1.9.0)
+- `src/modules/records/recordModel.ts`: manual activity record schema, factory and validation.
+- `src/modules/records/recordStore.ts`: separate local IndexedDB storage and import.
+- `src/modules/records/RecordsPage.tsx`: history screen, manual logging, search/date filtering, reprint counter, CSV/JSON export/import.
+- `src/app/App.tsx`: records route uses the module page.
+- `src/shared/styles/global.css`: responsive records UI.

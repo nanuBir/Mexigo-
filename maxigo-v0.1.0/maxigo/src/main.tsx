@@ -1,0 +1,9 @@
+import '@fontsource-variable/fraunces';
+import '@fontsource-variable/figtree';
+import './app/styles.css';
+import { createRoot } from 'react-dom/client';
+import { registerSW } from 'virtual:pwa-register';
+import { App } from './app/App';
+
+registerSW({ immediate: true });
+createRoot(document.getElementById('root')!).render(<App />);

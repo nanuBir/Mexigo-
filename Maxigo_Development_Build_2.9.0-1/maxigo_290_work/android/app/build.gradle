@@ -1,0 +1,21 @@
+plugins {
+    id 'com.android.application'
+    id 'org.jetbrains.kotlin.android'
+}
+
+android {
+    namespace 'com.maxigo.app'
+    compileSdk 35
+    defaultConfig {
+        applicationId 'com.maxigo.app'
+        minSdk 23
+        targetSdk 35
+        versionCode 29
+        versionName '2.9.0'
+    }
+    sourceSets.main.java.srcDirs += ['../../src/adapters/native/android/src/main/java']
+}
+
+dependencies {
+    implementation project(':capacitor-android')
+}

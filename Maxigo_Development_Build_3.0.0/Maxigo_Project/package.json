@@ -1,0 +1,38 @@
+{
+  "name": "maxigo",
+  "private": true,
+  "version": "3.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc -b",
+    "cap:sync": "cap sync android",
+    "cap:open": "cap open android",
+    "android:build": "npm run build && cap sync android",
+    "test:usb-bridge": "tsx tests/native-usb-bridge.test.ts",
+    "test:lan-bridge": "tsx tests/native-lan-bridge.test.ts",
+    "test:queue": "node tests/print-queue-model.test.cjs",
+    "test:print-raster": "node tests/print-raster-dimensions.test.cjs"
+  },
+  "dependencies": {
+    "react": "19.1.1",
+    "react-dom": "19.1.1",
+    "vite": "7.1.3",
+    "@vitejs/plugin-react": "5.0.2",
+    "lucide-react": "0.468.0",
+    "jsbarcode": "3.11.6",
+    "qrcode": "1.5.4",
+    "@capacitor/core": "^7.4.3",
+    "@capacitor/android": "^7.4.3"
+  },
+  "devDependencies": {
+    "typescript": "5.9.2",
+    "@types/react": "19.1.10",
+    "@types/react-dom": "19.1.7",
+    "@types/qrcode": "1.5.5",
+    "@capacitor/cli": "^7.4.3",
+    "tsx": "^4.20.3"
+  }
+}
